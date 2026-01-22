@@ -66,8 +66,17 @@ public class Menu {
 	private void selectFile() {
 		//confirm the option choice to the user with Print Line
 		out.println("(INFO) - SELECT A FILE");
+		out.println("(INFO) - PLEASE CHOOSE FROM ONE OF THE OPTIONS BELOW");
+		out.println("************************************************************");
+
 		//tell them what information needed. 
-		out.println("(Please enter the Student ID -> ");
+		out.println("(1) List available texts:"); // [1-3] should all be part of a sequence
+		out.println("(2) Input text location: ");
+		out.println("(3) Enter URL Address: ");
+		out.println("Please choose option 1-3 >");
+		String file = s.next();
+		
+		
 		return;
 		
 		
