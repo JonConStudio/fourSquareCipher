@@ -16,9 +16,9 @@ public class Parser {
 		br.close();
 		}
 	
-	
-	public static void main(String[] args) {
-		new Parser().parse("../TextFiles/1984Orwell.txt");
+	//read the file 
+	public static void main(String[] args) throws Exception {
+		new Parser().parse("./TextFiles/1984Orwell.txt");
 	}
 	
 }

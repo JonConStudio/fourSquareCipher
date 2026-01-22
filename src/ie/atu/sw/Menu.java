@@ -51,7 +51,7 @@ public class Menu {
 		}
 	
 		/* 
-		 * When keepRunning returns false, exit the applicaiton
+		 * When keepRunning returns false, exit the application
 		 * Thank them for running the program and do it all in red text
 		 */
 		

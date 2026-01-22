@@ -1,7 +1,11 @@
 package ie.atu.sw;
 
+import java.io.File;
+
 public class Runner {
 
+	private static final String KEY_FILE = "./key.txt";		//sets the locatjon of the key file withiout having to put in ./key.txt everyti
+	
 	public static void main (String[] args) {
 		/*
 		 * Testing encryption function whilst building the application
@@ -13,9 +17,19 @@ public class Runner {
 		  
 		  //replace Vigenere with FourSquare issue with key being in FourSquare() brackets (key)
 		  FourSquare cipher = new FourSquare(); 
+		  
+
+			File file = new File(KEY_FILE);					//DECLARE A NEW FILE AND HIGHLIGHT IT'S LOCATION LINKKING BAVK TO THE TOP
+			if(file.exists()) {								//If the key file exists in the correct folder then load it.
+				cipher.loadKey(KEY_FILE);
+			} else {										// otherwise send and error message to the user and create one using the default key. 
+				System.out.println("No key file has been found. Creating " + KEY_FILE);
+				cipher.saveKey(KEY_FILE);					//Save the key to the file pathname 
+			}
+		  
 		  String cipherText = cipher.encrypt(plainText);
-		  System.out.println(cipherText) ;
-		  System.out.println(cipher.decrypt(cipherText));
+		  System.out.println(cipherText) ;					//comment this out if we don't need it before commiting
+		  System.out.println(cipher.decrypt(cipherText));	//comment this out if we don't need it before submitting the assignment
 		
 		  
 		//Step one load the menu on the screen using the menu class 
