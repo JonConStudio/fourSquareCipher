@@ -1,0 +1,24 @@
+package ie.atu.sw;
+
+import java.io.BufferedReader;
+import java.io.FileInputStream;
+import java.io.InputStreamReader;
+
+public class Parser {
+
+	//buffered reader
+	public void parse(String file) throws Exception{
+		BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(file)));
+		
+		String line; 
+		while (br.readLine() != null)
+	
+		br.close();
+		}
+	
+	
+	public static void main(String[] args) {
+		new Parser().parse("../TextFiles/1984Orwell.txt");
+	}
+	
+}

@@ -1,0 +1,67 @@
+Four SQUARE CIPHER
+@Author Jonathan Constantine G00485487 
+@Version Java ?? HOW DO I FIND THIS OUT?? GOOGLE IT.
+
+Description
+Insert a short description of the file I am creating. 
+
+To Run 
+From console at .jar file directory:
+java --enable-preview -cp ./indexer.jar ie.atu.sw.Runner
+
+INSTRUCTIONS FOR CONFIGURING AND INSTALLING THE SOFTWARE
+
+RUNNING 
+
+When the program loads, you will be met with a menu asking you to choose what you would like to do. You will be presented with the following options. 
+
+- 1 - Specify Text File to Encrypt 
+- 2 - Specify Output File 
+- 3 - Enter Cipher Key
+- 4 - Encrypt Text File
+- 5 - Decrypt Text File
+- 6 - Optional Extras
+- 7 - 
+- Q - Quit
+
+To select an option, press the corresponding key on your keyboard (1-7 or q) followed by the enter key. 
+
+
+
+- 1 - Specify Text File to Encrypt - 
+
+
+
+
+- 2 - Specify Output File -
+
+
+
+
+- 3 - Enter Cipher Key
+
+
+
+
+- 4 - Encrypt Text File
+
+
+
+
+
+- 5 - Decrypt Text File
+
+
+
+
+- 6 - Optional Extras
+
+
+
+
+- 7 - 
+
+
+
+
+- Q - Quit
