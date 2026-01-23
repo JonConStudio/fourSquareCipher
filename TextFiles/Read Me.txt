@@ -13,7 +13,10 @@ INSTRUCTIONS FOR CONFIGURING AND INSTALLING THE SOFTWARE
 
 RUNNING 
 
-When the program loads, you will be met with a menu asking you to choose what you would like to do. You will be presented with the following options. 
+When the program loads, you will be met with a menu asking 
+you to choose what you would like to do. 
+
+You will be presented with the following options. 
 
 - 1 - Specify Text File to Encrypt 
 - 2 - Specify Output File 
@@ -24,44 +27,70 @@ When the program loads, you will be met with a menu asking you to choose what yo
 - 7 - 
 - Q - Quit
 
-To select an option, press the corresponding key on your keyboard (1-7 or q) followed by the enter key. 
+To select an option, press the corresponding key 
+on your keyboard (1-7 or q) followed by the enter key. 
+
+
+*-----------------------------------------------*
+* - 1 - Specify Text File to Encrypt/Decrypt -  *
+*-----------------------------------------------*
+
+Within this menu we have 3 sub menu options. 
+
+1.1 - List All Available texts 
+1.2 - User Specified Files
+1.3 - URL Encryption encoding
+
+-----------------------------------------------
+1.1 - List all available texts.
+-----------------------------------------------
+Within the folder of the zip aoplication you will see 2 folders:  
+
+1 - TextFiles - Contains a selection of various texts to test the encryption and decryption 
+
+2 - Userfiles - By default this folder is empty. Please use this folder to upload any texts you would like to process for encryption/decryption.  
+
+**If for any reason the Userfiles folder is accidentally deleted, the program will recreate the folder automatically for you when the application starts. 
 
 
 
-- 1 - Specify Text File to Encrypt - 
 
-
-
-
+-----------------------------------------------
 - 2 - Specify Output File -
+-----------------------------------------------
 
+All files that are encrypted/decrypted will be exported into the "Output" Folder. 
 
+Prior to encryption/decryption taking place, you will be asked to specify file name. If no filename is specified, the pogram will default to the filename of the file being sent for encyption and  
 
-
+-----------------------------------------------
 - 3 - Enter Cipher Key
+-----------------------------------------------
 
 
 
-
+-----------------------------------------------
 - 4 - Encrypt Text File
+-----------------------------------------------
 
 
 
-
-
+-----------------------------------------------
 - 5 - Decrypt Text File
+-----------------------------------------------
 
 
-
-
+-----------------------------------------------
 - 6 - Optional Extras
-
+-----------------------------------------------
 
 
 
 - 7 - 
 
 
+
+TESTING 
 
 
 - Q - Quit

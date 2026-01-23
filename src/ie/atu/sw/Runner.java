@@ -1,3 +1,8 @@
+/*
+ * FOUR SQUARE CIPHER MENU CLASS
+ * Jonathan Constantine G00485487
+ */
+ 
 package ie.atu.sw;
 
 import java.io.File;

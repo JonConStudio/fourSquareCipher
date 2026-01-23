@@ -25,8 +25,9 @@ public class Menu {
 	// Start the menu set Keep running
 	public void start() {
 		
-		//
-		while (keepRunning) {
+		//while keep running is true run the class and show the top meenu options, 
+		//if keep running changes to false exit the programme. 
+		while (keepRunning) {	
 		
 			// Load the menu (at the bottom of the page. 
 			showOptions();
@@ -39,7 +40,7 @@ public class Menu {
 			
 			int choice = Integer.parseInt(s.next());
 			switch (choice) {
-			case 1 -> selectFile();				
+			case 1 -> showFileMenu();				
 			case 2 -> specifyOutput();
 			case 3 -> enterCipherKey();
 			case 4 -> encryptText();
@@ -60,28 +61,44 @@ public class Menu {
 		out.println("(INFO) - Thank you for running the Four Square Cipher");
 		out.println("(INFO) - Goodbye ");
 	}
-
+/*
 	// Function to specific or select a text to be loaded into the encryption
 	// setting .
-	private void selectFile() {
-		//confirm the option choice to the user with Print Line
-		out.println("(INFO) - SELECT A FILE");
-		out.println("(INFO) - PLEASE CHOOSE FROM ONE OF THE OPTIONS BELOW");
-		out.println("************************************************************");
+	private void selectFileMenu() {
+		
+		showFileMenu();
+		
+		int choice = Integer.parseInt(s.next());
+		switch (choice) {
+		case 1 -> selectFile();				
+		case 2 -> ();
+		case 3 -> enterCipherKey();
+		case 4 -> encryptText();
+		case 5 -> decryptText();
+		case 9 -> showOptions();
+		default -> out.println("[ERROR] - Invalid Selection");
+		}	
+	
 
-		//tell them what information needed. 
-		out.println("(1) List available texts:"); // [1-3] should all be part of a sequence
-		out.println("(2) Input text location: ");
-		out.println("(3) Enter URL Address: ");
-		out.println("Please choose option 1-3 >");
-		String file = s.next();
-		
-		
 		return;
+
 		
 		
 	}
-
+*/
+	//Select file options
+	private void selectFile() {
+		
+		/* call on the select file function, when the menu returns to the main menu s
+		 * select file should identify a validated text file that requires encoding. 
+		 * VALIDATION WILL BE NEEDED.  
+		 */
+		SelectFile sf = new SelectFile();
+		
+		//load the file sub menu below TODO insert line code at the end
+		String path = sf.showFileMenu(s);
+	
+	}
 	// Function to set the naming convention of the encrypted text.
 	private void specifyOutput() {
 		return;
@@ -110,6 +127,8 @@ public class Menu {
 
 	}
 
+	
+	
 //DISPLAY THE MENU SYSTEM TO THE USER ADDED MY USER NAME 
 	private void showOptions() {
 		// You should put the following code into a menu or Menu class
@@ -160,6 +179,25 @@ public class Menu {
 				e.printStackTrace();
 			} // Slows things down so the animation is visible
 		}
+
+	}
+	
+	// Menu to specify the file we want to laod 
+	
+	private void showFileMenu() {
+		//confirm the option choice to the user with Print Line
+		out.print(ConsoleColour.YELLOW_BRIGHT); // Change the colour of the console text
+		out.println("(INFO) - SELECT A FILE");
+		out.println("(INFO) - PLEASE CHOOSE FROM ONE OF THE OPTIONS BELOW");
+		out.println("************************************************************");
+
+		//tell them what information needed. 
+		out.println("(1) List available texts:"); // [1-3] should all be part of a sequence
+		out.println("(2) Input text location: ");
+		out.println("(3) Enter URL Address: ");
+		out.println("(9) Return to the main menu: ");
+		out.print(ConsoleColour.BLACK_BOLD_BRIGHT);
+		out.println("Please choose option 1-3 or 9 to return to the main menu  >");
 
 	}
 

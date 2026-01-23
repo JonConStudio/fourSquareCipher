@@ -5,7 +5,8 @@
 
 package ie.atu.sw;
 
-import java.io.*
+import java.io.*;		//import JAVA file handling 
+
 
 public class FourSquare {
 	
