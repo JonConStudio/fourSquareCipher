@@ -8,8 +8,9 @@ package ie.atu.sw;
 //import files to help the application run
 import static java.lang.System.out;
 
+import java.io.*;
 import java.time.*; //import time functions should they be needed
-import java.util.Scanner; // import the scanner tool to allow user input
+import java.util.*; // import the scanner tool to allow user input
 
 public class Menu {
 	
@@ -17,11 +18,29 @@ public class Menu {
 	private boolean keepRunning = true;
 	private Scanner s;
 
+	private String selectedFilePath = null; // This is used to specify the file path used to pass from one menu to another. 
+
+	// set the default file name to out.txt in the output folder. 
+	// This variable can be changed in the menu and will be appended by the outputfile() function. 
+	private String outputFileName = "./Output/out.txt";  
+	
+	//menu actions
 	public Menu() {
 		// use the scanner function to allow user input on the command line
 		s = new Scanner(System.in);
 	}
 
+	//Menu function to stop, allow the function to be visible to other classes within this folder
+	public void pressEnterToContinue() {
+	    out.println(ConsoleColour.WHITE + "\nPress Enter to return to the menu...");
+	    try {
+	        System.in.read(); // Waits for any key press + enter
+	    } catch (Exception e) {
+	        // Fallback if System.in.read() has issues
+	        s.nextLine(); 
+	    }
+	}
+	
 	// Start the menu set Keep running
 	public void start() {
 		
@@ -40,12 +59,23 @@ public class Menu {
 			
 			int choice = Integer.parseInt(s.next());
 			switch (choice) {
-			case 1 -> showFileMenu();				
+			case 1 -> selectFile();				
 			case 2 -> specifyOutput();
 			case 3 -> enterCipherKey();
 			case 4 -> encryptText();
 			case 5 -> decryptText();
-			case 6 -> optionExtraOne();
+			
+			// preview the file if this has been selected - the option won't be visible in the user menu if selected
+			case 6 -> { if (selectedFilePath != null) {
+							previewFile(selectedFilePath);
+						} else {
+							//Set error colour to red 
+							out.print(ConsoleColour.RED_BRIGHT);
+		    				out.println("[ERROR] No file selected yet. Please use Option 1 first.");
+ 		    				out.print(ConsoleColour.RESET); //reset the console colour from the red.
+		        }
+			}
+		    
 			case 9 -> keepRunning = false; // Change boolean keep running value to false & quit the program.
 			default -> out.println("[ERROR] - Invalid Selection");
 			}
@@ -61,31 +91,8 @@ public class Menu {
 		out.println("(INFO) - Thank you for running the Four Square Cipher");
 		out.println("(INFO) - Goodbye ");
 	}
-/*
-	// Function to specific or select a text to be loaded into the encryption
-	// setting .
-	private void selectFileMenu() {
-		
-		showFileMenu();
-		
-		int choice = Integer.parseInt(s.next());
-		switch (choice) {
-		case 1 -> selectFile();				
-		case 2 -> ();
-		case 3 -> enterCipherKey();
-		case 4 -> encryptText();
-		case 5 -> decryptText();
-		case 9 -> showOptions();
-		default -> out.println("[ERROR] - Invalid Selection");
-		}	
+
 	
-
-		return;
-
-		
-		
-	}
-*/
 	//Select file options
 	private void selectFile() {
 		
@@ -95,14 +102,30 @@ public class Menu {
 		 */
 		SelectFile sf = new SelectFile();
 		
-		//load the file sub menu below TODO insert line code at the end
-		String path = sf.showFileMenu(s);
+		//load the file sub menu from SelectFile java class
+		this.selectedFilePath = sf.showFileMenu(s);
 	
 	}
+
 	// Function to set the naming convention of the encrypted text.
 	private void specifyOutput() {
-		return;
-	}
+
+		SetOutput sout = new SetOutput();
+		//set a string name fname to use to develop the final output file.
+		String fname = null; //set this as blank to begin with
+		try {
+			fname = sout.setOutputFile(s);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} // Passing 'this' to allow the pause
+
+			// Combine the set file name with the folder and .txt. appended 
+			this.outputFileName = "./Output/" + fname + ".txt";
+		}
+	
+
+	
 
 	// Enter the key
 	private void enterCipherKey() {
@@ -121,6 +144,51 @@ public class Menu {
 		return;
 	}
 
+	// option to display the first few lines of text to confirm you have the right
+	// file
+	public void previewFile(String selectedPath) {
+
+	    if (selectedPath == null) {
+	        out.println(ConsoleColour.RED + "[ERROR] No file selected to preview.");
+	        return; //return to previous funtion
+	    }
+
+		//use buffered reader to read the selected file from menu 1 
+	    try (BufferedReader br = new BufferedReader(new FileReader(selectedPath))) {
+		
+	    	//change the console text to a light blue to highlight a new function from the menu select. 
+	        out.print(ConsoleColour.CYAN); 
+	        
+	    	//console text to highlight the start of the text preview 
+	        out.println("--- FILE PREVIEW ---");
+
+	        for (int i = 0; i < 10; i++) {	//read the first 5 lines to check we're going to encode the five lines 
+	            String line = br.readLine();
+	            if (line != null) {         //if the string line is not empty 
+	                out.println(line);		// print the line into console
+	            } else {					// if the string line IS empty
+	                break; 					// break/stop the loop 
+	            }
+	        }
+	        out.println("--------------------");
+	        out.print(ConsoleColour.GREEN_BOLD_BRIGHT);//reset the colour back to green
+		    // Pause the console from returning to the menu
+	        pressEnterToContinue();
+	        
+	    }			
+	    // if the specified file has somehow disappeared from the folder after being loaded, load the error message
+	    catch (FileNotFoundException e) {
+	    	out.print(ConsoleColour.RED);
+	    	out.println("[ERROR] File not found: " + selectedPath);
+	    } catch (IOException e) { 		//if the reader can't read the message 
+	        out.println(ConsoleColour.RED + "[ERROR] Problem reading file.");
+	    }
+ 
+	    //revert the text to bright green
+	    out.print(ConsoleColour.GREEN_BOLD_BRIGHT);
+	}
+	
+	
 	// funciton to run Print Progress for loading process (taken from the menu)
 	private void printProgress(int i, int size) {
 		// TODO Auto-generated method stub
@@ -150,6 +218,10 @@ public class Menu {
 		
 		//return to base green colour
 		System.out.println("*                                                          *");
+		out.println(ConsoleColour.CYAN + "Selected Input: " + (selectedFilePath != null ? selectedFilePath : "[None]"));
+		out.println(ConsoleColour.CYAN + "Selected Output: " + outputFileName);
+		out.println(ConsoleColour.WHITE + "------------------------------------------------------------"); 
+		
 		System.out.println("************************************************************");
 		System.out.println(ConsoleColour.WHITE);
 		System.out.println("Please choose from the following options below:");
@@ -158,6 +230,7 @@ public class Menu {
 		System.out.println("(3) Enter Cipher Key");
 		System.out.println("(4) Encrypt Text File");
 		System.out.println("(5) Decrypt Text File");
+		System.out.println("(6) Preview selected Text");
 		System.out.println("(?) Optional Extras...");
 		System.out.println("(9) Quit");
 
@@ -181,9 +254,9 @@ public class Menu {
 		}
 
 	}
-	
+}
 	// Menu to specify the file we want to laod 
-	
+	/* commenting out for backup in case this doesn't work when testing 
 	private void showFileMenu() {
 		//confirm the option choice to the user with Print Line
 		out.print(ConsoleColour.YELLOW_BRIGHT); // Change the colour of the console text
@@ -202,3 +275,4 @@ public class Menu {
 	}
 
 }
+*/

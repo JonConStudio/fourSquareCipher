@@ -24,7 +24,7 @@ public class Runner {
 		  FourSquare cipher = new FourSquare(); 
 		  
 
-			File file = new File(KEY_FILE);					//DECLARE A NEW FILE AND HIGHLIGHT IT'S LOCATION LINKKING BAVK TO THE TOP
+			File file = new File(KEY_FILE);					//DECLARE A NEW FILE AND HIGHLIGHT IT'S LOCATION LINKING BACK TO THE TOP
 			if(file.exists()) {								//If the key file exists in the correct folder then load it.
 				cipher.loadKey(KEY_FILE);
 			} else {										// otherwise send and error message to the user and create one using the default key. 
@@ -34,7 +34,7 @@ public class Runner {
 		  
 		  String cipherText = cipher.encrypt(plainText);
 		  System.out.println(cipherText) ;					//comment this out if we don't need it before commiting
-		  System.out.println(cipher.decrypt(cipherText));	//comment this out if we don't need it before submitting the assignment
+		//  System.out.println(cipher.decrypt(cipherText));	//comment this out if we don't need it before submitting the assignment
 		
 		  
 		//Step one load the menu on the screen using the menu class 
@@ -46,47 +46,7 @@ public class Runner {
 
 
 
-/* Delete the items below before compiling, keept it for reference before then 
- * 
- * 
- 
-	public static void main(String[] args) throws Exception {
-		//You should put the following code into a menu or Menu class
-		System.out.println(ConsoleColour.WHITE);
-		System.out.println("************************************************************");
-		System.out.println("*     ATU - Dept. of Computer Science & Applied Physics    *");
-		System.out.println("*                                                          *");
-		System.out.println("*       Encrypting Files with a Four Square Cipher         *");
-		System.out.println("*                                                          *");
-		System.out.println("*                                                          *");
-		System.out.println("*          JONATHAN CONSTANTINE ATU ID G00485487           *");
-		System.out.println("*                                                          *");
-		System.out.println("************************************************************");
-		System.out.println("(1) Specify Text File to Encrypt");
-		System.out.println("(2) Specify Output File (default: ./out.txt)");
-		System.out.println("(3) Enter Cipher Key");
-		System.out.println("(4) Encrypt Text File");
-		System.out.println("(5) Decrypt Text File");
-		System.out.println("(?) Optional Extras...");
-		System.out.println("(Q) Quit");
-		
-		//Output a menu of options and solicit text from the user
-		System.out.print(ConsoleColour.BLACK_BOLD_BRIGHT);
-		System.out.print("Select Option [1-?]>");
-		System.out.println();
-		
-		
-		//You may want to include a progress meter in you assignment!
-		System.out.print(ConsoleColour.YELLOW_BRIGHT);	//Change the colour of the console text
-		int size = 100;							//The size of the meter. 100 equates to 100%
-		for (int i =0 ; i < size ; i++) {		//The loop equates to a sequence of processing steps
-			printProgress(i + 1, size); 		//After each (some) steps, update the progress meter
-			Thread.sleep(10);					//Slows things down so the animation is visible 
-		}
-		
-	}
-	
-	*/
+
 	/*
 	 *  Terminal Progress Meter
 	 *  -----------------------

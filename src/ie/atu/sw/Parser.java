@@ -1,5 +1,7 @@
 /*
- * FOUR SQUARE CIPHER MENU CLASS
+ * FOUR SQUARE CIPHER 
+ * TEXT PARSER CLASS
+ * 
  * Jonathan Constantine G00485487
  */
 
@@ -23,7 +25,7 @@ public class Parser {
 	
 	//read the file 
 	public static void main(String[] args) throws Exception {
-		new Parser().parse("./TextFiles/1984Orwell.txt");
+		new Parser().parse("selectedFile");
 	}
 	
 }
