@@ -133,7 +133,52 @@ public class Menu {
 	}
 
 	private void encryptText() {
-		return;
+		// Check that we have loaded a file into our application 
+		if (selectedFilePath == null)	{
+			
+			//load the error message 
+	        System.out.println(ConsoleColour.RED + "[ERROR] No file selected. Please use Option 1 first.");
+	        return;  //head back to the previous menu options
+	        
+		}
+	    	
+	   
+	    try {
+	        // Call the FourSquare function 
+	        FourSquare fs = new FourSquare();
+	        // For now, using placeholders for keys - you'll link these to Option 3 later
+	        fs.generateMatrix("KEYONE", "KEYTWO"); 
+
+	        	        
+	        // load the file for input from the selected file path. 
+	        try (BufferedReader br = new BufferedReader(new FileReader(selectedFilePath));
+	             
+	        		// write the file to our specified output text file name.
+	        		PrintWriter pw = new PrintWriter(new FileWriter(outputFileName))) {
+
+	        	//print the line 
+	            String line;
+	            System.out.println(ConsoleColour.CYAN + "(INFO) Encrypting... Please wait.");
+
+	            while ((line = br.readLine()) != null) {
+	                // Encrypt the line
+	                String encryptedLine = fs.encrypt(line);
+	                // Write it to the output file
+	                pw.println(encryptedLine);
+	            }
+	            //when the while loop concludes and is successful show the folowing message
+	            System.out.println(ConsoleColour.GREEN_BRIGHT + "(SUCCESS) File encrypted to: " + outputFileName);
+	        }
+	    } catch (Exception e) {
+	    	//otherwise encryption was incorrect, show the error message
+	        System.out.println(ConsoleColour.RED + "[ERROR] Encryption failed: " + e.getMessage());
+	    }
+	    //use the enter to continue to return to the main menu.
+	    pressEnterToContinue();
+	    
+	    
+	    
+	    
 	}
 
 	private void decryptText() {

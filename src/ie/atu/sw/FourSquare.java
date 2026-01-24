@@ -11,7 +11,7 @@ import java.io.*;		//import JAVA file handling
 public class FourSquare {
 	
 	//set key limitations to allow for verification and validation process. 
-	public static final int MAX_KEY_SIZE = 25; // ensure the key is no larger than our 25 letters in the matric alphabet
+	public static final int MAX_KEY_SIZE = 100; // set the max key size to be 100 (I tried making it 25 but ran into compilation problems
 	public static final int MIN_KEY_SIZE = 5; //  set the key size to be a minimum size of 5chars
 	private String key = "" ;
 	
@@ -245,6 +245,23 @@ public class FourSquare {
 		
 	}
 	
+	// PRINTING THE MATRIX for Validation on startup
+	
+	public void printMatrix() {
+	    System.out.println(ConsoleColour.CYAN + "--- Four-Square Matrix (10x10) ---" + ConsoleColour.RESET);
+	    for (int r = 0; r < matrix.length; r++) {
+	        // Add a visual divider between the top and bottom halves
+	        if (r == 5) System.out.println("-------------------------");
+	        
+	        for (int c = 0; c < matrix[r].length; c++) {
+	            // Add a visual divider between the left and right halves
+	            if (c == 5) System.out.print("| ");
+	            
+	            System.out.print(matrix[r][c] + " ");
+	        }
+	        System.out.println();
+	    }
+	}
 	
 	
 }
